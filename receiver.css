@@ -1,0 +1,308 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+.garden-scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    background-image: url("./images/mailbox-garden.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Invisible clickable area over the mailbox */
+
+
+/* Small welcome message */
+
+
+.brand-name {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    font-weight: bold;
+
+    color: #fff5e9;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+
+    z-index: 5;
+}
+
+@media (max-width: 600px) {
+    .brand-name {
+        top: 20px;
+        left: 20px;
+        font-size: 23px;
+    }
+}
+
+/* Mailbox button */
+
+.mailbox-hit-area {
+    position: absolute;
+    top: 39%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    padding: 11px 24px;
+    border: 1px solid #fff0df;
+    border-radius: 30px;
+
+    background: #a94f5a;
+    color: white;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    box-shadow: 0 4px 15px #30181555;
+    transition: 0.3s;
+}
+
+.mailbox-hit-area:hover {
+    background: #7f3540;
+    transform: translateX(-50%) scale(1.07);
+}
+
+.mailbox-hit-area:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Envelope layer */
+
+#envelope-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.envelope {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+
+    width: 42px;
+    height: 29px;
+
+    border: 1px solid #ffffffaa;
+    border-radius: 3px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 17px;
+    box-shadow: 0 5px 12px #0003;
+
+    animation: envelopeFall 1.5s ease-out forwards;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(145deg, transparent 49%, #ffffff88 50%, transparent 52%);
+}
+
+.envelope.final-envelope {
+    width: 75px;
+    height: 52px;
+    font-size: 24px;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: envelopeFloat 2s ease-in-out infinite;
+    z-index: 10;
+    border-radius: 5px;
+}
+
+@keyframes envelopeFall {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -20px) scale(0.3) rotate(0deg);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(
+            calc(-50% + var(--move-x)),
+            var(--move-y)
+        ) rotate(var(--rotation));
+    }
+}
+
+@keyframes envelopeFloat {
+    0%, 100% {
+        transform: translate(-50%, 0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translate(-50%, -15px) rotate(4deg);
+    }
+}
+
+/* Letter popup */
+
+.letter-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: #21151299;
+    backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s;
+}
+
+.letter-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter-paper {
+    position: relative;
+    width: min(480px, 95%);
+    max-height: 85%;
+    overflow-y: auto;
+
+    padding: 45px 35px;
+    background: #fff8eb;
+    color: #70443e;
+
+    border: 1px solid #dfc8a7;
+    box-shadow: 0 15px 50px #0005;
+
+    transform: translateY(30px);
+    transition: 0.4s;
+}
+
+.letter-overlay.show .letter-paper {
+    transform: translateY(0);
+}
+
+.letter-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b47776;
+    margin-bottom: 28px;
+}
+
+.letter-paper h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 22px;
+}
+
+.letter-content {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+.letter-signature {
+    margin-top: 35px;
+    text-align: right;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #a94f5a;
+    font-size: 20px;
+}
+
+.close-letter {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+
+    border: none;
+    background: none;
+    color: #70443e;
+
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Welcome text */
+
+.garden-caption {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    color: #fff8ed;
+    text-shadow: 0 2px 8px #0009;
+    z-index: 4;
+}
+
+.garden-caption p {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.garden-caption h1 {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: normal;
+}
+
+@media (max-width: 600px) {
+    .mailbox-hit-area {
+        top: 39%;
+        font-size: 13px;
+    }
+
+    .letter-paper {
+        padding: 40px 25px;
+    }
+
+    .letter-paper h2 {
+        font-size: 25px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+    }
+}
